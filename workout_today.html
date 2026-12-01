@@ -136,6 +136,20 @@ function resetToken(){
   if(t){localStorage.setItem(TOKEN_KEY,t);showToast('✅ Token 已更新，请重试保存');}
   else{localStorage.removeItem(TOKEN_KEY);showToast('已清除 Token，下次保存时会重新询问');}
 }
+async function ghGetPublic(path,opts){
+  // 公开仓库读取：带 token 失败(401/403)时自动清除并匿名重试
+  var o=opts||{};
+  var tok=getToken();
+  var url='https://api.github.com/repos/'+REPO+'/contents/'+path;
+  var mk=function(t){return Object.assign({},o,{headers:t?{'Authorization':'token '+t,'Accept':'application/vnd.github.v3+json'}:{'Accept':'application/vnd.github.v3+json'}});};
+  var r=await fetch(url,mk(tok));
+  if(tok&&(r.status===401||r.status===403)){
+    localStorage.removeItem(TOKEN_KEY);
+    showToast('⚠ Token 无效，已清除并改为匿名读取');
+    r=await fetch(url,mk(null));
+  }
+  return r;
+}
 function getToken(){
   var tok=localStorage.getItem(TOKEN_KEY);
   if(!tok&&window.__gh_token)tok=window.__gh_token;
@@ -256,12 +270,7 @@ async function loadConfig(){
     var ac=new AbortController();
     var tid=setTimeout(function(){ac.abort();},10000);
 
-    var tok=getToken();
-    var r=await fetch('https://api.github.com/repos/'+REPO+'/contents/workout_config.json',{
-      signal:ac.signal,
-      cache:'no-cache',
-      headers:tok?{'Authorization':'token '+tok,'Accept':'application/vnd.github.v3+json'}:{'Accept':'application/vnd.github.v3+json'}
-    });
+    var r=await ghGetPublic('workout_config.json',{signal:ac.signal,cache:'no-cache'});
     if(!r.ok){clearTimeout(tid);document.getElementById('loading').textContent='❌ 加载失败: '+r.status;return;}
     var data=await r.json();
     var cfg=JSON.parse(deb64(data.content));
@@ -276,9 +285,7 @@ async function loadConfig(){
     // 同时获取训练日志，找到最近一次同类型训练的重量
     var weightsMap={};
     try{
-      var logR=await fetch('https://api.github.com/repos/'+REPO+'/contents/training_log.json',{
-        headers:tok?{'Authorization':'token '+tok,'Accept':'application/vnd.github.v3+json'}:{'Accept':'application/vnd.github.v3+json'}
-      });
+      var logR=await ghGetPublic('training_log.json');
       if(logR.ok){
         var logData=await logR.json();
         var log=JSON.parse(deb64(logData.content));
