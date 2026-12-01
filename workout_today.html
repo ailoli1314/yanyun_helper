@@ -61,6 +61,7 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 </head>
 <body>
 <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">☀️</button>
+<button class="theme-toggle" onclick="resetToken()" id="tokenBtn" title="重设 GitHub Token" style="right:64px">🔑</button>
 <div class="loading" id="loading">📥 加载训练计划中...</div>
 <div id="content" style="display:none"></div>
 <div class="lightbox" id="lightbox" onclick="this.style.display='none'"><img id="lightboxImg" src=""></div>
@@ -125,6 +126,15 @@ function toggleTheme(){
 if(localStorage.getItem('theme')==='dark'){
   document.body.setAttribute('data-theme','dark');
   document.getElementById('themeBtn').textContent='🌙';
+}
+function resetToken(){
+  var cur=localStorage.getItem(TOKEN_KEY);
+  var msg=cur?'当前已有 Token（前6位: '+cur.slice(0,6)+'…）。\n\n输入新 Token 覆盖，留空则清除：':'请输入 GitHub Token：';
+  var t=prompt(msg);
+  if(t===null){showToast('已取消');return;}
+  t=t.trim();
+  if(t){localStorage.setItem(TOKEN_KEY,t);showToast('✅ Token 已更新，请重试保存');}
+  else{localStorage.removeItem(TOKEN_KEY);showToast('已清除 Token，下次保存时会重新询问');}
 }
 function getToken(){
   var tok=localStorage.getItem(TOKEN_KEY);
