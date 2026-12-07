@@ -2656,7 +2656,7 @@
       }
     ]
   },
-  "lastUpdated": "2026-12-07T12:34:21.658Z",
+  "lastUpdated": "2026-12-07T12:34:45.090Z",
   "2026-12-01": {
     "date": "2026-12-01",
     "dayName": "🏋️ Day2 拉 (Pull)",
@@ -2694,21 +2694,21 @@
   },
   "2026-12-07": {
     "date": "2026-12-07",
-    "dayName": "🦵 Day3 腿 (Legs)",
+    "dayName": "💪 Day1 推 (Push)",
     "completed": 2,
-    "total": 6,
-    "percent": 33,
-    "timestamp": "2026-12-07T12:34:21.610Z",
+    "total": 5,
+    "percent": 40,
+    "timestamp": "2026-12-07T12:34:45.054Z",
     "exercises": [
       {
-        "name": "深蹲",
-        "sets": "4组 × 6-10次",
-        "weight": "61kg"
+        "name": "平板卧推",
+        "sets": "4组 × 8-10次",
+        "weight": "60kg"
       },
       {
-        "name": "保加利亚分腿蹲",
-        "sets": "3组 × 8-10次（每侧）",
-        "weight": "0"
+        "name": "上斜哑铃卧推",
+        "sets": "3组 × 8-12次",
+        "weight": "15kg"
       }
     ]
   }
