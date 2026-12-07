@@ -2656,7 +2656,7 @@
       }
     ]
   },
-  "lastUpdated": "2026-12-07T12:34:45.090Z",
+  "lastUpdated": "2026-12-07T12:34:56.940Z",
   "2026-12-01": {
     "date": "2026-12-01",
     "dayName": "🏋️ Day2 拉 (Pull)",
@@ -2694,21 +2694,21 @@
   },
   "2026-12-07": {
     "date": "2026-12-07",
-    "dayName": "💪 Day1 推 (Push)",
+    "dayName": "🏋️ Day2 拉 (Pull)",
     "completed": 2,
     "total": 5,
     "percent": 40,
-    "timestamp": "2026-12-07T12:34:45.054Z",
+    "timestamp": "2026-12-07T12:34:56.923Z",
     "exercises": [
       {
-        "name": "平板卧推",
-        "sets": "4组 × 8-10次",
-        "weight": "60kg"
+        "name": "高位下拉",
+        "sets": "4组 × 8-12次",
+        "weight": "43.5kg"
       },
       {
-        "name": "上斜哑铃卧推",
-        "sets": "3组 × 8-12次",
-        "weight": "15kg"
+        "name": "坐姿划船",
+        "sets": "4组 × 8-12次",
+        "weight": "43.5kg"
       }
     ]
   }
